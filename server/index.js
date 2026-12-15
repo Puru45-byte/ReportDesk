@@ -24,6 +24,7 @@ const { router: paymentRoutes, webhookHandler } = require("./routes/payments");
 const contactRoutes = require("./routes/contact");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, "..");
 
@@ -56,11 +57,23 @@ app.use(
   })
 );
 
-const allowedOrigin = process.env.APP_URL || `http://localhost:${PORT}`;
+const allowedOrigins = new Set(
+  [
+    process.env.APP_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "",
+    `http://localhost:${PORT}`
+  ]
+    .filter(Boolean)
+    .map((u) => u.replace(/\/+$/, ""))
+);
+
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || origin === allowedOrigin) {
+      if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ""))) {
         return callback(null, true);
       }
       return callback(new Error("CORS not allowed"));
@@ -124,6 +137,10 @@ Object.entries(PUBLIC_PAGES).forEach(([routePath, fileName]) => {
   });
 });
 
+app.use("/server", (req, res) => {
+  res.status(404).send("Not found");
+});
+
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "API route not found." });
 });
@@ -142,16 +159,20 @@ app.use((err, req, res, next) => {
   return res.status(500).send("Something went wrong.");
 });
 
-const server = app.listen(PORT, () => {
-  console.log(`ReportDesk server running at http://localhost:${PORT}`);
-});
-
-function shutdown() {
-  server.close(async () => {
-    await pool.end().catch(() => {});
-    process.exit(0);
+if (require.main === module) {
+  const server = app.listen(PORT, () => {
+    console.log(`ReportDesk server running at http://localhost:${PORT}`);
   });
+
+  function shutdown() {
+    server.close(async () => {
+      await pool.end().catch(() => {});
+      process.exit(0);
+    });
+  }
+
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
 }
 
-process.on("SIGINT", shutdown);
-process.on("SIGTERM", shutdown);
+module.exports = app;
