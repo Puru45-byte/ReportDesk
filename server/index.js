@@ -107,6 +107,7 @@ app.use("/css", express.static(path.join(ROOT_DIR, "css")));
 app.use("/js", express.static(path.join(ROOT_DIR, "js")));
 app.use("/vendor", express.static(path.join(ROOT_DIR, "vendor")));
 app.use("/fonts", express.static(path.join(ROOT_DIR, "fonts")));
+app.use("/demo", express.static(path.join(ROOT_DIR, "demo")));
 
 const PUBLIC_PAGES = {
   "/": "index.html",
