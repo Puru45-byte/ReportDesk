@@ -16,9 +16,6 @@
     phoneSub: "One quick step before opening the report builder.",
     phoneBtn: "Continue",
     phoneBusy: "Saving\u2026",
-    linkedTitle: "Google login is now connected",
-    linkedMsg: "You signed in with Google using this email. Going forward, use the \u201CContinue with Google\u201D button to log in.",
-    linkedBtn: "Open report builder",
     ticks: [
       "Copy-ready prompts for every page",
       "Automatic numbering, figures and tables",
@@ -227,7 +224,6 @@
     var params = new URLSearchParams(location.search);
     var errCode = params.get("error");
     var step = params.get("step");
-    var linked = params.get("linked");
     var nextTarget = applyNextToLinks(params.get("next"));
 
     if (errCode && COPY.googleErrors[errCode]) {
@@ -235,12 +231,7 @@
     }
 
     if (step === "phone") {
-      activatePhoneStep(linked === "google", nextTarget);
-      return;
-    }
-
-    if (linked === "google") {
-      activateLinkedNotice(nextTarget);
+      activatePhoneStep(nextTarget);
       return;
     }
 
@@ -249,7 +240,7 @@
     }))
       .then(function (user) {
         if (user && user.needs_phone) {
-          activatePhoneStep(false, nextTarget);
+          activatePhoneStep(nextTarget);
         }
       })
       .catch(function () {});
@@ -291,7 +282,7 @@
           return;
         }
         if (r.data.user && r.data.user.needs_phone) {
-          activatePhoneStep(false, nextTarget);
+          activatePhoneStep(nextTarget);
           return;
         }
         location.href = nextTarget;
@@ -302,20 +293,7 @@
     });
   }
 
-  function activateLinkedNotice(nextTarget) {
-    var authView = $("auth-view");
-    var linkedView = $("linked-view");
-    if (!authView || !linkedView) return;
-    authView.hidden = true;
-    linkedView.hidden = false;
-    setText("linked-title", COPY.linkedTitle);
-    setText("linked-msg", COPY.linkedMsg);
-    setText("linked-btn", COPY.linkedBtn);
-    var btn = $("linked-btn");
-    if (btn && nextTarget) btn.href = nextTarget;
-  }
-
-  function activatePhoneStep(showLinkedBanner, nextTarget) {
+  function activatePhoneStep(nextTarget) {
     var authView = $("auth-view");
     var phoneView = $("phone-view");
     if (!authView || !phoneView) return;
@@ -324,14 +302,6 @@
     setText("phone-title", COPY.phoneTitle);
     setText("phone-sub", COPY.phoneSub);
     setText("phone-btn", COPY.phoneBtn);
-
-    if (showLinkedBanner) {
-      var ln = $("phone-linked-note");
-      if (ln) {
-        ln.textContent = COPY.linkedMsg;
-        ln.hidden = false;
-      }
-    }
 
     var form = $("phone-form");
     var input = $("gphone");

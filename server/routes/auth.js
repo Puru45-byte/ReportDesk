@@ -364,7 +364,6 @@ router.get("/google/callback", async (req, res) => {
 
     const client = await pool.connect();
     let user;
-    let linkedFromPassword = false;
 
     try {
       await client.query("BEGIN");
@@ -398,7 +397,6 @@ router.get("/google/callback", async (req, res) => {
 
         if (byEmail.rows.length) {
           const existing = byEmail.rows[0];
-          linkedFromPassword = Boolean(existing.password_hash && !existing.google_id);
           const updated = await client.query(
             `UPDATE public.users
              SET google_id = $1,
@@ -435,13 +433,7 @@ router.get("/google/callback", async (req, res) => {
     const nextParam = safeNext !== "/index.html#create" ? "&next=" + encodeURIComponent(safeNext.replace(/^\//, "")) : "";
 
     if (!user.phone) {
-      return res.redirect(
-        "/login.html?step=phone" + (linkedFromPassword ? "&linked=google" : "") + nextParam
-      );
-    }
-
-    if (linkedFromPassword) {
-      return res.redirect("/login.html?linked=google" + nextParam);
+      return res.redirect("/login.html?step=phone" + nextParam);
     }
 
     return res.redirect(safeNext);
