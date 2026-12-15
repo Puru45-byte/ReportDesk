@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReportDesk – Affordable college project reports</title>
+<meta name="claude:search" content="A website where college students build a formatted project report in six steps: enter project details, pick pages, figures and tables, paste AI-written content from copy-ready prompts, choose layout styling, then edit and save as PDF. Bright white design with ocean blue and teal gradients and a serif headline. Similar to a report builder or thesis formatter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top noprint"><div class="wrap"><a class="logo" href="#" onclick="go('home');return false"><i></i>ReportDesk</a>
+<nav><a href="#how" onclick="go('home','how');return false">How it works</a><a href="#what" onclick="go('home','what');return false">What we provide</a><a href="#services" onclick="go('home','services');return false">Services</a><a class="btn pri" href="#create" onclick="go('app');return false" style="padding:9px 18px">Create report</a></nav></div></header>
+
+<main id="home">
+<section class="hero"><div class="wrap hg"><div>
+<h1>Professional college reports at a student price.</h1>
+<p class="lead">Get ready-made prompts for every page, paste in your AI’s answers, and we format the whole report for you. Download it as Word or PDF.</p>
+<div class="row"><a class="btn pri big" href="#create" onclick="go('app');return false">Create report</a><a class="btn big" href="#how" onclick="go('home','how');return false">Watch demo</a></div>
+<ul class="ticks"><li>10 to 50 pages</li><li>Works with any AI</li><li>Word and PDF</li></ul>
+</div>
+<div class="mock" aria-hidden="true"><div class="meta"><span>Prompts and results</span><span>Step 4 of 6</span></div><div class="bar"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span></div>
+<div class="pgp"><h4>INTRODUCTION</h4><i></i><i></i><i style="width:92%"></i><i></i><i style="width:60%"></i></div>
+<div class="acts"><span class="p">Download Word</span><span>Download PDF</span></div></div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap"><h2>See how it works</h2><p class="lead2">A short walkthrough, from the first step to a finished report.</p>
+<div class="demo"><div><button class="play" aria-label="Play demo video"></button><div>Demo video goes here</div><small>Replace this box with your own recorded walkthrough</small></div></div></div></section>
+
+<section class="sec" id="what" style="padding-top:20px"><div class="wrap"><h2>What we provide</h2><p class="lead2">Everything a student needs between a blank page and a printed report.</p>
+<div class="grid">
+<div class="card"><h3>Page-by-page prompts</h3><p>One prompt for every section, written from your project name and description.</p></div>
+<div class="card"><h3>Figure and table prompts</h3><p>Separate prompts for each image and table, with space to store the results.</p></div>
+<div class="card"><h3>Automatic formatting</h3><p>Line gap, indents, borders, fonts and heading colours, set once and applied everywhere.</p></div>
+<div class="card"><h3>Editor and downloads</h3><p>Fix anything in the built-in editor, then download Word or PDF.</p></div>
+</div></div></section>
+
+<section class="sec" id="services" style="padding-top:20px"><div class="wrap"><h2>Services</h2><p class="lead2">Start with the report builder and add the rest when you need it.</p>
+<div class="svc">
+<div><h3>Report builder</h3><p>Six steps from project name to finished document, for 10 to 50 pages.</p></div>
+<div><h3>Custom page structure</h3><p>Rename, add, remove and reorder chapters to match your college format.</p></div>
+<div><h3>Figures and tables</h3><p>Captioned figures and tables, with page numbers listed at the front.</p></div>
+<div><h3>Final review</h3><p>Edit the text directly on the page before you download.</p></div>
+</div></div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="cta"><h2>Ready to start your report?</h2><p>It takes six short steps.</p><a class="btn big" href="#create" onclick="go('app');return false">Create report</a></div></div></section>
+<footer class="noprint"><div class="wrap">ReportDesk. Built for students.</div></footer>
+</main>
+
+<main id="app"><div class="wrap">
+<div class="steps noprint" id="steps"></div>
+<div class="panel" id="panel"></div>
+</div></main>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

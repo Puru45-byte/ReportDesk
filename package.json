@@ -1,0 +1,7 @@
+{
+  "name": "reportdesk",
+  "version": "1.0.0",
+  "description": "College project report builder",
+  "scripts": { "start": "npx serve ." },
+  "license": "MIT"
+}
