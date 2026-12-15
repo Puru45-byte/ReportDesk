@@ -20,7 +20,7 @@
 <section class="hero"><div class="wrap hg"><div>
 <h1>Professional college reports at a student price.</h1>
 <p class="lead">Get ready-made prompts for every page, paste in your AI’s answers, and we format the whole report for you. Download it as Word or PDF.</p>
-<div class="row"><a class="btn pri big" href="#create" onclick="go('app');return false">Create report</a><a class="btn big" href="#how" onclick="Supademo.open('cmxp5npoy00xtqmt9pjx022m2');return false">Watch demo</a></div>
+<div class="row"><a class="btn pri big" href="#create" onclick="go('app');return false">Create report</a><a class="btn big" href="#demo">Watch demo</a></div>
 <ul class="ticks"><li>10 to 50 pages</li><li>Works with any AI</li><li>Word and PDF</li></ul>
 </div>
 <div class="mock" aria-hidden="true"><div class="meta"><span>Prompts and results</span><span>Step 4 of 6</span></div><div class="bar"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span></div>
@@ -28,8 +28,13 @@
 <div class="acts"><span class="p">Download Word</span><span>Download PDF</span></div></div>
 </div></section>
 
-<section class="sec" id="how"><div class="wrap"><h2>See how it works</h2><p class="lead2">A short walkthrough, from the first step to a finished report.</p>
-<div class="demo"><div><button class="play" aria-label="Play demo video"></button><div>Demo video goes here</div><small>Replace this box with your own recorded walkthrough</small></div></div></div></section>
+<section class="sec" id="demo"><div class="wrap" id="how"><h2>See how it works</h2><p class="lead2">A short walkthrough, from the first step to a finished report.</p>
+<div class="demo-embed" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;">
+  <iframe id="demoFrame"
+    data-src="https://app.supademo.com/embed/cmxp5npoy00xtqmt9pjx022m2?embed_v=2&utm_source=embed"
+    title="ReportDesk demo" allow="clipboard-write" allowfullscreen frameborder="0"
+    style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+</div></div></section>
 
 <section class="sec" id="what" style="padding-top:20px"><div class="wrap"><h2>What we provide</h2><p class="lead2">Everything a student needs between a blank page and a printed report.</p>
 <div class="grid">
@@ -61,6 +66,6 @@
 <script src="vendor/html2canvas.min.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pay.js"></script>
-<script src="https://script.supademo.com/supademo.js"></script>
+<script>(function(){var f=document.getElementById("demoFrame"),s=document.getElementById("demo");if(!f||!s||!("IntersectionObserver"in window)){if(f&&!f.src)f.src=f.dataset.src;return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;if(!f.src)f.src=f.dataset.src;io.disconnect()})},{threshold:0.4});io.observe(s)})();</script>
 </body>
 </html>
