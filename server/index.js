@@ -111,6 +111,8 @@ app.use("/fonts", express.static(path.join(ROOT_DIR, "fonts")));
 const PUBLIC_PAGES = {
   "/": "index.html",
   "/index.html": "index.html",
+  "/favicon.png": "favicon.png",
+  "/favicon.ico": "favicon.png",
   "/about": "about.html",
   "/about.html": "about.html",
   "/login.html": "login.html",
