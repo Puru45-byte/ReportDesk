@@ -172,8 +172,11 @@
         data = {};
       }
     } else if (!res.ok) {
+      var isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       data = {
-        error: "Auth server not reachable on this address. Open http://localhost:3000 (run npm start) instead of Live Server."
+        error: isLocalHost && location.port !== "3000"
+          ? "Auth server not reachable on this address. Open http://localhost:3000 (run npm start) instead of Live Server."
+          : "Unable to reach the server right now. Please try again in a moment."
       };
     }
     return { ok: res.ok, status: res.status, data: data };
