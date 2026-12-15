@@ -84,10 +84,35 @@ function verifyOAuthPayload(token) {
   }
 }
 
-function getGoogleClient() {
-  const clientId = process.env.GOOGLE_CLIENT_ID;
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const redirectUri = process.env.GOOGLE_REDIRECT_URI;
+function resolveGoogleRedirectUri(req) {
+  const configured = (process.env.GOOGLE_REDIRECT_URI || "").trim();
+  const host = req && req.get ? String(req.get("host") || "").toLowerCase() : "";
+  const isLocalHost = host.startsWith("localhost:") || host.startsWith("127.0.0.1:");
+
+  // Use explicit non-localhost redirect URI if configured
+  if (configured && (!/^http:\/\/localhost(?::|\/|$)/i.test(configured) || isLocalHost)) {
+    return configured;
+  }
+
+  // On Vercel, fall back safely to the verified Vercel host or production domain
+  const trustedProd = (process.env.VERCEL_PROJECT_PRODUCTION_URL || "").toLowerCase();
+  const trustedPreview = (process.env.VERCEL_URL || "").toLowerCase();
+  if (host && (host === trustedProd || host === trustedPreview)) {
+    return `https://${host}/api/auth/google/callback`;
+  }
+  if (trustedProd) {
+    return `https://${trustedProd}/api/auth/google/callback`;
+  }
+  if (process.env.APP_URL) {
+    return process.env.APP_URL.replace(/\/+$/, "") + "/api/auth/google/callback";
+  }
+  return configured || null;
+}
+
+function getGoogleClient(req) {
+  const clientId = (process.env.GOOGLE_CLIENT_ID || "").trim();
+  const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || "").trim();
+  const redirectUri = resolveGoogleRedirectUri(req);
   if (!clientId || !clientSecret || !redirectUri) {
     return null;
   }
@@ -233,7 +258,7 @@ router.post("/phone", attachUser, requireAuth, async (req, res, next) => {
 
 router.get("/google", async (req, res, next) => {
   try {
-    const oauth2Client = getGoogleClient();
+    const oauth2Client = getGoogleClient(req);
     if (!oauth2Client) {
       return res.redirect("/login.html?error=google_not_configured");
     }
@@ -288,7 +313,7 @@ router.get("/google/callback", async (req, res) => {
       return res.redirect("/login.html?error=google_cancelled");
     }
 
-    const oauth2Client = getGoogleClient();
+    const oauth2Client = getGoogleClient(req);
     if (!oauth2Client) {
       clearOAuthCookie();
       return res.redirect("/login.html?error=google_not_configured");
