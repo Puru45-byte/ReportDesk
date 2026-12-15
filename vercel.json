@@ -1,11 +1,16 @@
 {
   "version": 2,
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/server/(.*)", "destination": "/api/not-found" }
+  "routes": [
+    { "src": "/server/(.*)", "dest": "/api/index" },
+    { "src": "/api/(.*)", "dest": "/api/index" },
+    { "handle": "filesystem" },
+    {
+      "src": "/(about|login|register|reports|orders|account|help|terms|privacy|cookies|contact|forgot-password)",
+      "dest": "/$1.html"
+    }
   ],
   "functions": {
-    "api/[...all].js": {
+    "api/index.js": {
       "includeFiles": "server/**"
     }
   }
