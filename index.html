@@ -7,10 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/pay.css">
 </head>
 <body>
-<header class="top noprint"><div class="wrap"><a class="logo" href="#" onclick="go('home');return false"><i></i>ReportDesk</a>
-<nav><a href="#how" onclick="go('home','how');return false">How it works</a><a href="#what" onclick="go('home','what');return false">What we provide</a><a href="#services" onclick="go('home','services');return false">Services</a><a class="btn pri" href="#create" onclick="go('app');return false" style="padding:9px 18px">Create report</a></nav></div></header>
+<header class="top noprint"></header>
+<script src="js/nav.js"></script>
 
 <main id="home">
 <section class="hero"><div class="wrap hg"><div>
@@ -44,7 +46,7 @@
 </div></div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="cta"><h2>Ready to start your report?</h2><p>It takes six short steps.</p><a class="btn big" href="#create" onclick="go('app');return false">Create report</a></div></div></section>
-<footer class="noprint"><div class="wrap">ReportDesk. Built for students.</div></footer>
+<footer class="noprint"><div class="wrap"><span>ReportDesk. Built for students.</span><span class="footer-links"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a><a href="contact.html">Contact Us</a></span></div></footer>
 </main>
 
 <main id="app"><div class="wrap">
@@ -56,5 +58,6 @@
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/html2canvas.min.js"></script>
 <script src="js/app.js"></script>
+<script src="js/pay.js"></script>
 </body>
 </html>

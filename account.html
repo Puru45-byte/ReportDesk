@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account settings – ReportDesk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-dash-page="account">
+<header class="top noprint"></header>
+<script src="js/nav.js"></script>
+
+<main class="dash-main">
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <h2 id="page-heading">Account settings</h2>
+        <p class="sub" id="page-sub">Manage your profile details, mobile number, and password.</p>
+      </div>
+    </div>
+
+    <div class="dash-shell">
+      <nav class="dash-nav" aria-label="Account sections">
+        <a href="reports.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>My reports</span>
+        </a>
+        <a href="orders.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Transactions</span>
+        </a>
+        <a href="account.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Account settings</span>
+        </a>
+        <a href="help.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Help</span>
+        </a>
+      </nav>
+
+      <section class="card dash-card">
+        <div class="acct-banner">
+          <div class="acct-id">
+            <div class="acct-avatar" id="acct-avatar"></div>
+            <div>
+              <h3 class="acct-name" id="acct-display-name"></h3>
+              <p class="acct-email" id="acct-display-email"></p>
+            </div>
+          </div>
+          <span class="google-badge" id="google-badge" hidden>
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span>Connected with Google</span>
+          </span>
+        </div>
+
+        <div class="acct-sections">
+          <div class="acct-sec">
+            <h3>Profile details</h3>
+            <p class="sub">Update your name and Indian mobile number.</p>
+            <div class="note" id="profile-note" role="status" aria-live="polite"></div>
+            <form class="acct-form" id="profile-form" novalidate>
+              <div class="field">
+                <label for="acct-name">Full name</label>
+                <input type="text" id="acct-name" name="name" autocomplete="name" required>
+                <p class="err-msg" id="acct-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="acct-email">Email</label>
+                <input type="email" id="acct-email" name="email" readonly>
+              </div>
+              <div class="field">
+                <label for="acct-phone">Mobile number</label>
+                <div class="phone-wrap">
+                  <span class="phone-prefix">+91</span>
+                  <input type="tel" id="acct-phone" name="phone" autocomplete="tel" inputmode="numeric" required>
+                </div>
+                <p class="err-msg" id="acct-phone-err" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="btn pri dash-btn-inline" id="profile-save">Save changes</button>
+            </form>
+          </div>
+
+          <div class="acct-sec">
+            <h3>Password</h3>
+            <div class="note" id="pw-google-note" hidden>You sign in with Google, so this account does not use a password.</div>
+            <div id="pw-form-wrap" hidden>
+              <p class="sub">Changing your password will sign out your other active sessions.</p>
+              <div class="note" id="pw-note" role="status" aria-live="polite"></div>
+              <form class="acct-form" id="pw-form" novalidate>
+                <div class="field">
+                  <label for="cur-pw">Current password</label>
+                  <div class="pw-wrap">
+                    <input type="password" id="cur-pw" name="current_password" autocomplete="current-password" required>
+                    <button type="button" class="pw-toggle" data-pw-toggle="cur-pw" aria-pressed="false" aria-label="Show password">Show</button>
+                  </div>
+                  <p class="err-msg" id="cur-pw-err" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="new-pw">New password</label>
+                  <div class="pw-wrap">
+                    <input type="password" id="new-pw" name="new_password" autocomplete="new-password" required>
+                    <button type="button" class="pw-toggle" data-pw-toggle="new-pw" aria-pressed="false" aria-label="Show password">Show</button>
+                  </div>
+                  <p class="hint" id="new-pw-hint">At least 8 characters, with a letter and a number.</p>
+                  <p class="err-msg" id="new-pw-err" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="conf-pw">Confirm new password</label>
+                  <div class="pw-wrap">
+                    <input type="password" id="conf-pw" name="confirm_password" autocomplete="new-password" required>
+                    <button type="button" class="pw-toggle" data-pw-toggle="conf-pw" aria-pressed="false" aria-label="Show password">Show</button>
+                  </div>
+                  <p class="err-msg" id="conf-pw-err" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn pri dash-btn-inline" id="pw-save">Update password</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="acct-sec">
+            <h3>Session</h3>
+            <p class="sub">Sign out of ReportDesk on this browser or other devices.</p>
+            <div class="note" id="session-note" role="status" aria-live="polite"></div>
+            <div class="row">
+              <button type="button" id="acct-logout">Log out</button>
+              <button type="button" class="dash-btn-inline" id="acct-logout-others">Log out of all other devices</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="noprint"><div class="wrap"><span>ReportDesk. Built for students.</span><span class="footer-links"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a><a href="contact.html">Contact Us</a></span></div></footer>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

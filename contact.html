@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact Us – ReportDesk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<header class="top noprint"></header>
+<script src="js/nav.js"></script>
+
+<main class="auth-main">
+  <div class="wrap">
+    <div class="card auth-card">
+      <div class="auth-grid">
+        <div class="auth-side">
+          <h1 id="contact-side-title">We’re here to help.</h1>
+          <p class="sub" id="contact-side-sub">Having trouble with a payment, unlocked report, formatting issue, or account? Send us a message below.</p>
+          <ul class="ticks" id="contact-tips"></ul>
+          <div class="contact-email-card">
+            <small>Direct email</small>
+            <a class="auth-link" href="mailto:reportdesk@outlook.in">reportdesk@outlook.in</a>
+          </div>
+        </div>
+
+        <div class="auth-form-col">
+          <h2 id="contact-title">Contact Us</h2>
+          <p class="sub" id="contact-sub">Tell us what happened and we’ll reply to your email.</p>
+
+          <div class="note" id="contact-note" role="status" aria-live="polite"></div>
+
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="c-name">Full name</label>
+              <input type="text" id="c-name" name="name" autocomplete="name" placeholder="Aarav Sharma" required>
+              <p class="err-msg" id="c-name-err" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <p class="err-msg" id="c-email-err" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="c-topic">Topic</label>
+              <select id="c-topic" name="topic" required>
+                <option value="Payment or unlock issue">Payment or unlock issue</option>
+                <option value="Refund request">Refund request</option>
+                <option value="Bug or formatting issue">Bug or formatting issue</option>
+                <option value="Account help">Account help</option>
+                <option value="General feedback">General feedback</option>
+              </select>
+              <p class="err-msg" id="c-topic-err" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="c-order">Order ID <span class="opt-tag">(optional)</span></label>
+              <input type="text" id="c-order" name="order_id" placeholder="e.g. order_... or UUID from Transactions">
+              <p class="err-msg" id="c-order-err" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" placeholder="Describe the issue clearly so we can help…" required></textarea>
+              <p class="hint" id="c-msg-count">0 / 2000 characters</p>
+              <p class="err-msg" id="c-message-err" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn pri auth-submit" id="c-submit">Send message</button>
+          </form>
+
+          <p class="auth-foot">Looking for quick answers? <a class="auth-link" href="help.html">Visit Help &amp; FAQ</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="noprint"><div class="wrap"><span>ReportDesk. Built for students.</span><span class="footer-links"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a><a href="contact.html" aria-current="page">Contact Us</a></span></div></footer>
+<script src="js/contact.js"></script>
+</body>
+</html>
