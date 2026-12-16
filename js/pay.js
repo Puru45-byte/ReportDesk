@@ -475,6 +475,19 @@
     unlockedBannerText = "";
   }
 
+  var autoFilledCaps = {};
+
+  function figureTitleFromFile(filename) {
+    var base = String(filename || "")
+      .replace(/\.[^/.]+$/, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 180);
+    if (!base) return "";
+    return base.charAt(0).toUpperCase() + base.slice(1);
+  }
+
   function enhanceFigureUpload() {
     if (S.step !== 4) return;
     var fi = $("fi");
@@ -488,6 +501,13 @@
     if (!figKey) {
       var m = (fi.getAttribute("onchange") || "").match(/upl\(this,'([^']+)'\)/);
       if (m) figKey = m[1];
+    }
+
+    var capLbl = document.querySelector('label[for="cap"]');
+    if (capLbl) capLbl.textContent = "Figure name";
+    var capInp = $("cap");
+    if (capInp && !capInp.placeholder) {
+      capInp.placeholder = "Auto-filled from image name (editable)";
     }
 
     var lbl = fi.previousElementSibling;
@@ -579,6 +599,11 @@
       removeBtn.innerHTML = svgTrash + "<span>Remove</span>";
       removeBtn.addEventListener("click", function () {
         if (figKey && S.img) delete S.img[figKey];
+        if (figKey && S.cap && autoFilledCaps[figKey] && S.cap[figKey] === autoFilledCaps[figKey]) {
+          delete S.cap[figKey];
+          delete autoFilledCaps[figKey];
+          scheduleAutosave();
+        }
         if (reportId && figKey) {
           setSaveStatus(PAY_COPY.saveSaving, "");
           fetch("/api/reports/" + encodeURIComponent(reportId) + "/images/" + encodeURIComponent(figKey), {
@@ -738,6 +763,18 @@
       if (typeof window.alert2 === "function") window.alert2("Image must be 3 MB or smaller.");
       el.value = "";
       return;
+    }
+    var curCap = (S.cap && S.cap[k]) ? String(S.cap[k]).trim() : "";
+    if (!curCap || (autoFilledCaps[k] && S.cap[k] === autoFilledCaps[k])) {
+      var autoTitle = figureTitleFromFile(f.name);
+      if (autoTitle) {
+        if (!S.cap) S.cap = {};
+        S.cap[k] = autoTitle;
+        autoFilledCaps[k] = autoTitle;
+        var capInp = $("cap");
+        if (capInp) capInp.value = autoTitle;
+        scheduleAutosave();
+      }
     }
     origUpl(el, k);
     if (!reportId) return;
