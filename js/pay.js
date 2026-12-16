@@ -475,6 +475,153 @@
     unlockedBannerText = "";
   }
 
+  function enhanceFigureUpload() {
+    if (S.step !== 4) return;
+    var fi = $("fi");
+    if (!fi || fi.dataset.rdEnhanced === "1") return;
+
+    var figKey = "";
+    if (typeof window.items === "function") {
+      var list = window.items();
+      if (list && list[S.sel] && list[S.sel].y === "fig") figKey = list[S.sel].k || "";
+    }
+    if (!figKey) {
+      var m = (fi.getAttribute("onchange") || "").match(/upl\(this,'([^']+)'\)/);
+      if (m) figKey = m[1];
+    }
+
+    var lbl = fi.previousElementSibling;
+    if (lbl && lbl.tagName === "LABEL" && lbl.getAttribute("for") === "fi") {
+      lbl.classList.add("rd-fig-label");
+    }
+
+    var parent = fi.parentNode;
+    var imgPrev = parent ? parent.querySelector(".imgprev") : null;
+
+    fi.classList.add("rd-fi-hidden");
+    fi.tabIndex = -1;
+    fi.setAttribute("aria-hidden", "true");
+    fi.dataset.rdEnhanced = "1";
+
+    var svgUpload =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
+      '<polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+    var svgUploadLg =
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3" y="3" width="18" height="18" rx="3"/>' +
+      '<circle cx="8.5" cy="8.5" r="1.5"/>' +
+      '<path d="M21 15l-5-5L5 21"/></svg>';
+    var svgCheck =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="20 6 9 17 4 12"/></svg>';
+    var svgTrash =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="3 6 5 6 21 6"/>' +
+      '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+      '<path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+    function wireDrop(target) {
+      target.addEventListener("dragenter", function (e) {
+        e.preventDefault();
+        target.classList.add("drag");
+      });
+      target.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        target.classList.add("drag");
+      });
+      target.addEventListener("dragleave", function (e) {
+        if (!target.contains(e.relatedTarget)) target.classList.remove("drag");
+      });
+      target.addEventListener("drop", function (e) {
+        e.preventDefault();
+        target.classList.remove("drag");
+        var files = e.dataTransfer && e.dataTransfer.files;
+        var file = files && files[0];
+        if (!file) return;
+        if (file.type && file.type.indexOf("image/") !== 0) {
+          if (typeof window.alert2 === "function") {
+            window.alert2("Please choose a PNG, JPG, WebP, or GIF image.");
+          }
+          return;
+        }
+        if (figKey) window.upl({ files: [file], value: "" }, figKey);
+      });
+    }
+
+    if (imgPrev) {
+      var card = document.createElement("div");
+      card.className = "rd-fig-card";
+
+      var head = document.createElement("div");
+      head.className = "rd-fig-head";
+      head.innerHTML =
+        '<span class="rd-fig-badge">' + svgCheck + '<span>Image ready</span></span>' +
+        '<span class="rd-fig-hint">Drop a new file to replace</span>';
+
+      var preview = document.createElement("div");
+      preview.className = "rd-fig-preview";
+
+      var actions = document.createElement("div");
+      actions.className = "rd-fig-actions";
+
+      var replaceBtn = document.createElement("button");
+      replaceBtn.type = "button";
+      replaceBtn.className = "btn pri";
+      replaceBtn.innerHTML = svgUpload + "<span>Replace image</span>";
+      replaceBtn.addEventListener("click", function () {
+        fi.click();
+      });
+
+      var removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn rd-fig-remove";
+      removeBtn.innerHTML = svgTrash + "<span>Remove</span>";
+      removeBtn.addEventListener("click", function () {
+        if (figKey && S.img) delete S.img[figKey];
+        if (reportId && figKey) {
+          setSaveStatus(PAY_COPY.saveSaving, "");
+          fetch("/api/reports/" + encodeURIComponent(reportId) + "/images/" + encodeURIComponent(figKey), {
+            method: "DELETE",
+            credentials: "same-origin"
+          })
+            .then(function (r) {
+              setSaveStatus(r.ok ? PAY_COPY.saveSaved : PAY_COPY.saveError, r.ok ? "ok" : "err");
+            })
+            .catch(function () {
+              setSaveStatus(PAY_COPY.saveError, "err");
+            });
+        }
+        window.render();
+      });
+
+      actions.appendChild(replaceBtn);
+      actions.appendChild(removeBtn);
+
+      fi.parentNode.insertBefore(card, fi.nextSibling);
+      preview.appendChild(imgPrev);
+      card.appendChild(head);
+      card.appendChild(preview);
+      card.appendChild(actions);
+      wireDrop(card);
+    } else {
+      var zone = document.createElement("div");
+      zone.className = "rd-dropzone";
+      zone.innerHTML =
+        '<div class="rd-dropzone-ico" aria-hidden="true">' + svgUploadLg + "</div>" +
+        '<p class="rd-dropzone-title">Drag &amp; drop your figure here</p>' +
+        '<p class="rd-dropzone-sub">PNG, JPG, WebP or GIF up to 3 MB</p>' +
+        '<button type="button" class="btn pri rd-upload-cta">' + svgUpload + "<span>Choose image</span></button>";
+
+      zone.addEventListener("click", function () {
+        fi.click();
+      });
+
+      fi.parentNode.insertBefore(zone, fi.nextSibling);
+      wireDrop(zone);
+    }
+  }
+
   // Wrap render() so S.step >= 4 is always gated when !unlocked
   window.render = function () {
     ensureSavePill();
@@ -483,6 +630,7 @@
       return;
     }
     origRender();
+    enhanceFigureUpload();
     applyStep1Lock();
     showUnlockedBanner();
   };
